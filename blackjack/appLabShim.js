@@ -17,6 +17,9 @@ function setProperty(id, property, value) {
   if (property === "image") {
     document.getElementById(id).src = "images/" + value;
   }
+  if (property === "disabled") {
+    document.getElementById(id).disabled = value;
+  }
 }
 function showElement(id) {
   document.getElementById(id).style.display = "";
