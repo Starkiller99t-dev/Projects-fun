@@ -50,9 +50,26 @@ onEvent("hitButton", "click", function( ) {
   }
 });
 onEvent("standButton", "click", function( ) {
-  while (dealerSum < playerSum && dealerSum < 18 && dealerCards < maxCards) {
-    dealerRoll();
+  // lock the buttons so nothing can be clicked while the dealer plays
+  setProperty("hitButton", "disabled", true);
+  setProperty("standButton", "disabled", true);
+  dealerTurn();
+});
+// the dealer shows one card at a time, waiting 3 seconds (3000 ms) between each
+function dealerTurn() {
+  if (dealerSum < playerSum && dealerSum < 18 && dealerCards < maxCards) {
+    setTimeout(function( ) {
+      dealerRoll();
+      dealerTurn();
+    }, 3000);
+  } else {
+    // pause once more so the last card can be seen, then show the result
+    setTimeout(function( ) {
+      finishRound();
+    }, 3000);
   }
+}
+function finishRound() {
   if (dealerSum >= 22) {
     setScreen("Win");
   } else {
@@ -66,7 +83,7 @@ onEvent("standButton", "click", function( ) {
       }
     }
   }
-});
+}
 // every result screen has a button that goes back to the start screen
 var returnList = ["returnButton", "returnWin", "returnLoss", "returnBlackJackWin",
 "returnBlackJackLoss", "returnAdvantageWin", "returnAdvantageLoss"];
@@ -138,4 +155,6 @@ function reset() {
   }
   setText("UserNumberDisplay", 0);
   setText("dealerDisplayNumber", 0);
+  setProperty("hitButton", "disabled", false);
+  setProperty("standButton", "disabled", false);
 }
