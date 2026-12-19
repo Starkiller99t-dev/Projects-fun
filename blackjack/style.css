@@ -1,0 +1,21 @@
+body{margin:0;background:#b8bbc0;font-family:Arial,sans-serif;display:flex;justify-content:center;padding:20px}
+#phone{width:340px;height:560px;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px #0006}
+.screen{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;padding:20px;box-sizing:border-box;overflow:auto}
+.screen.active{display:flex}
+h1{font-family:"Arial Black",Arial,sans-serif;text-align:center;font-size:26px;margin:30px 0 20px}
+h1.big{font-size:34px}
+h2{font-family:"Arial Black",Arial,sans-serif;color:#4a5560;font-size:18px;margin:10px 0 6px;align-self:flex-start}
+.red{background:#a52a22}.lightgreen{background:#a8f27a}.redbright{background:#e23d30}.green{background:#80e38a}
+.redsoft{background:#cd504a}.lightgreen2{background:#98f08a}.redsoft2{background:#cd5a52}.gray{background:#e0dedf}.white{background:#fff}
+#startCard{width:150px;margin:30px 0 40px;border-radius:8px}
+.row{display:flex;gap:30px;width:100%;justify-content:space-around;align-items:center}
+button{border:1px solid #0003;border-radius:4px;color:#fff;font:bold 15px "Arial Black",Arial,sans-serif;padding:10px 24px;cursor:pointer}
+.black{background:#000}.orange{background:#eba83d;margin-top:16px}
+.info{background:#000;color:#a52a22;width:64px;height:64px;border-radius:50%;font:italic bold 34px Georgia,serif;padding:0}
+.left{align-items:flex-start;font-weight:bold;font-size:13px;text-align:center}
+.left .rules{text-align:left;margin:4px 0}
+#infoScreen .info{position:absolute;right:16px;bottom:16px;color:#ddd}
+.push{font-weight:bold;color:#4a5560;font-size:14px;margin-top:70px}
+.hand{display:flex;flex-wrap:wrap;gap:4px;min-height:100px;width:100%}
+.card{width:60px;height:84px}
+.white .row{margin-top:24px}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Jack</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="phone">
+<div id="Start" class="screen active red"><h1 class="big">Black Jack</h1>
+<img src="images/king.png" id="startCard" alt="king card"><div class="row"><button id="startButton" class="black">Start!</button>
+<button id="infoButton" class="info">i</button></div></div>
+<div id="infoScreen" class="screen gray left"><p>The point of Black Jack is to beat the dealer with a hand of cards that is closer to 21 than the dealer, if you go over you bust and lose the game, if you match the dealer you will push and draw the round, if you have a closer number to 21 than the dealer you win. The cards available are ace, 2, 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, and king.</p>
+<p class="rules"><b>Rules:</b><br>1. There is no splitting cards<br>2. King, Queen, and Jack cards count as a 10<br>3. Ace will count as 11 except if you exceed 21 in which point it will turn into a 1<br>4. The dealer will hit until it beats you or reaches a number that is 18 or above<br>5. Whoever gets blackjack or an ace or a king, queen, or jack gets an immediate win.</p>
+<button id="returnInfoButton" class="info">i</button></div>
+<div id="Options" class="screen white"><h2>Dealer's Hand: <span id="dealerDisplayNumber">0</span></h2><div class="hand"><img id="dealerCard0" class="card" style="display:none" alt="card"><img id="dealerCard1" class="card" style="display:none" alt="card"><img id="dealerCard2" class="card" style="display:none" alt="card"><img id="dealerCard3" class="card" style="display:none" alt="card"><img id="dealerCard4" class="card" style="display:none" alt="card"><img id="dealerCard5" class="card" style="display:none" alt="card"><img id="dealerCard6" class="card" style="display:none" alt="card"><img id="dealerCard7" class="card" style="display:none" alt="card"><img id="dealerCard8" class="card" style="display:none" alt="card"><img id="dealerCard9" class="card" style="display:none" alt="card"><img id="dealerCard10" class="card" style="display:none" alt="card"><img id="dealerCard11" class="card" style="display:none" alt="card"></div>
+<h2>Player's Hand: <span id="UserNumberDisplay">0</span></h2><div class="hand"><img id="playerCard0" class="card" style="display:none" alt="card"><img id="playerCard1" class="card" style="display:none" alt="card"><img id="playerCard2" class="card" style="display:none" alt="card"><img id="playerCard3" class="card" style="display:none" alt="card"><img id="playerCard4" class="card" style="display:none" alt="card"><img id="playerCard5" class="card" style="display:none" alt="card"><img id="playerCard6" class="card" style="display:none" alt="card"><img id="playerCard7" class="card" style="display:none" alt="card"><img id="playerCard8" class="card" style="display:none" alt="card"><img id="playerCard9" class="card" style="display:none" alt="card"><img id="playerCard10" class="card" style="display:none" alt="card"><img id="playerCard11" class="card" style="display:none" alt="card"></div>
+<div class="row"><button id="hitButton" class="orange">Hit</button><button id="standButton" class="orange">Stand</button></div></div>
+<div id="Win" class="screen lightgreen"><h1>The Dealer Bust. You Win!</h1><button id="returnWin" class="orange">Play Again</button></div>
+<div id="Loss" class="screen redbright"><h1>You Bust! You Lost!</h1><button id="returnLoss" class="orange">Play Again</button></div>
+<div id="blackJackWin" class="screen green"><h1>Black Jack! You Win!</h1><button id="returnBlackJackWin" class="orange">Play Again</button></div>
+<div id="blackJackLoss" class="screen redsoft"><h1>Dealer Black Jack! You've Lost!</h1><button id="returnBlackJackLoss" class="orange">Play Again</button></div>
+<div id="advantageWin" class="screen lightgreen2"><h1>You managed to beat the dealer with a higher card count, you win!</h1><button id="returnAdvantageWin" class="orange">Play Again</button></div>
+<div id="advantageLoss" class="screen redsoft2"><h1>The dealer had a higher card count, you lost!</h1><button id="returnAdvantageLoss" class="orange">Play Again</button></div>
+<div id="pushScreen" class="screen gray"><p class="push">You Pushed onto the next round, you didn't win or lose, so you continue to the next round, click the button below to return to the start screen.</p><button id="returnButton" class="orange">Return</button></div>
+</div>
+<script src="appLabShim.js"></script><script src="game.js"></script></body></html>
