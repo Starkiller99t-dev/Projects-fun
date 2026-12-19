@@ -27,16 +27,16 @@ onEvent("startButton", "click", function( ) {
   playerDraw();
   playerDraw();
   setText("UserNumberDisplay", playerSum);
+  // the dealer is always dealt so the cards can be seen before any result screen
+  dealerDraw();
+  dealerDraw();
+  setText("dealerDisplayNumber", dealerSum);
   if (playerSum == 21) {
-    setScreen("blackJackWin");
     win = 1;
-  }
-  if (win == 0) {
-    dealerDraw();
-    dealerDraw();
-    setText("dealerDisplayNumber", dealerSum);
+    showResult("blackJackWin");
+  } else {
     if (dealerSum == 21) {
-      setScreen("blackJackLoss");
+      showResult("blackJackLoss");
     }
   }
 });
@@ -46,7 +46,7 @@ onEvent("hitButton", "click", function( ) {
   }
   setText("UserNumberDisplay", playerSum);
   if (playerSum >= 22) {
-    setScreen("Loss");
+    showResult("Loss");
   }
 });
 onEvent("standButton", "click", function( ) {
@@ -68,6 +68,14 @@ function dealerTurn() {
       finishRound();
     }, 3000);
   }
+}
+// waits 3 seconds (3000 ms) so the cards can be seen, then shows the result screen
+function showResult(screen) {
+  setProperty("hitButton", "disabled", true);
+  setProperty("standButton", "disabled", true);
+  setTimeout(function( ) {
+    setScreen(screen);
+  }, 3000);
 }
 function finishRound() {
   if (dealerSum >= 22) {
