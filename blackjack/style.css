@@ -19,3 +19,4 @@ button{border:1px solid #0003;border-radius:4px;color:#fff;font:bold 15px "Arial
 .hand{display:flex;flex-wrap:wrap;gap:4px;min-height:100px;width:100%}
 .card{width:60px;height:84px}
 .white .row{margin-top:24px}
+button:disabled{opacity:.5;cursor:not-allowed}
